@@ -23,7 +23,7 @@ dt = 10; % s
 dynamics = 'linear';
 
 % Controller
-controller = 'smc';
+controller = 'pd';
 
 % Disturbance acceleration (assumed to be a 3 sigma std value)
 disturbanceAccel = 1e-7*ones(3,1);
@@ -31,6 +31,14 @@ disturbanceAccel = 1e-7*ones(3,1);
 % Initial error 
 initStateError = [1;1;1;0;0;0]; 
 dvError = 0.05; % ratio
+
+% PD settings
+Kp = 1e-6;
+Kd = 1e-3;
+
+% LQR settings
+Q = diag([1e-6*ones(3,1);1e-11*ones(3,1)]);
+R = 1e-3*eye(3);
 
 %% Define constants
 
@@ -87,17 +95,22 @@ xError(:,1) = xTruth(:,1) - xGuidance(:,1);
 u = zeros(3,n);
 
 % Save linear state function for speed
-% [A,B,C,D] = linearStateSpace(n);
-% sys = ss(A,B,C,D);
-% sysd = c2d(sys, dt, 'zoh');
-% [Ad, Bd, Cd, Dd] = ssdata(sysd);
+[A,B,C,D] = linearStateSpace(nc);
+sys = ss(A,B,C,D);
+sysd = c2d(sys, dt, 'zoh');
+[Ad, Bd, Cd, Dd] = ssdata(sysd);
+
+% Compute LQR gain
+[K,P,poles] = lqr(A,B,Q,R);
 
 % Simulate dynamics
 for ii = 2:n
-    % Propagate state to the next epoch
+    % Propagate chief state to the next epoch
+    oec(6) = propagateTrueAnomaly(oec(1),oec(2),nc,oec(6),dt);
+    % Propagate relative state to the next epoch
     switch dynamics
         case 'linear'
-            xTruth(:,ii) = hcwProp(xTruth(:,ii-1),nc,dt);
+            xTruth(:,ii) = Ad*xTruth(:,ii-1) + Bd*u(:,ii-1);
         case 'nonlinear'
 
     end
@@ -107,8 +120,10 @@ for ii = 2:n
     switch controller
         case 'none'
             % Do nothing; leave u alone
+        case 'pd'
+            u(:,ii) = -Kp*xError(1:3,ii) - Kd*xError(4:6,ii);
         case 'lqr'
-            
+            u(:,ii) = -K*xError(:,ii);
         case 'smc'
 
     end
@@ -117,30 +132,42 @@ end
 %% Plots
 
 % Axes Labels
-axLabels = {'R [km]','I [km]','C [km]'};
+axLabels = {'R','I','C'};
 
 % Truth vs Guidance
 figure;
-title('Guidance vs Truth Trajectory')
 for ii = 1:3
     subplot(3,1,ii);
     hold on;
-    plot(t,xGuidance(ii,:));
-    plot(t,xTruth(ii,:));
+    plot(t,xGuidance(ii,:),'LineWidth',2);
+    plot(t,xTruth(ii,:),'LineWidth',2);
     grid on;
-    ylabel(axLabels{ii});
+    ylabel([axLabels{ii},' [km]']);
 end
 xlabel('Time')
 legend('Guidance','Truth')
+sgtitle('Guidance vs Truth Trajectory')
 
 % Error
 figure;
-title('Guidance Error')
 for ii = 1:3
     subplot(3,1,ii);
     hold on;
-    plot(t,xError(ii,:));
+    plot(t,xError(ii,:),'LineWidth',2);
     grid on;
-    ylabel(axLabels{ii});
+    ylabel([axLabels{ii},' [km]']);
 end
 xlabel('Time')
+sgtitle('Guidance Error')
+
+% Control Effort
+figure;
+for ii = 1:3
+    subplot(3,1,ii);
+    hold on;
+    plot(t,u(ii,:),'LineWidth',2);
+    grid on;
+    ylabel([axLabels{ii},' [km/s^2]']);
+end
+xlabel('Time')
+sgtitle('Control Effort')
