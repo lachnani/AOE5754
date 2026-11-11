@@ -23,7 +23,7 @@ dt = 10; % s
 dynamics = 'linear';
 
 % Controller
-controller = 'pd';
+controller = 'smc';
 
 % Disturbance acceleration (assumed to be a 3 sigma std value)
 disturbanceAccel = 1e-7*ones(3,1);
@@ -37,8 +37,16 @@ Kp = 1e-6;
 Kd = 1e-3;
 
 % LQR settings
-Q = diag([1e-6*ones(3,1);1e-11*ones(3,1)]);
-R = 1e-3*eye(3);
+Q = diag([1e-6*ones(3,1);1e-3*ones(3,1)]);
+R = 1e6*eye(3);
+
+% SMC settings
+smc.K = 1e-3*eye(3);
+smc.k = 0.99;
+smc.a = 1;
+smc.d = 1e-7*ones(3,1);
+smc.b0 = 1e-7;
+smc.e = 1e-2;
 
 %% Define constants
 
@@ -103,6 +111,11 @@ sysd = c2d(sys, dt, 'zoh');
 % Compute LQR gain
 [K,P,poles] = lqr(A,B,Q,R);
 
+% Pre-allocate accumulators
+fuelUsed = zeros(1,n);
+lqrCost = zeros(1,n);
+lqrCost(1) = xTruth(:,1)'*Q*xTruth(:,1);
+
 % Simulate dynamics
 for ii = 2:n
     % Propagate chief state to the next epoch
@@ -125,8 +138,12 @@ for ii = 2:n
         case 'lqr'
             u(:,ii) = -K*xError(:,ii);
         case 'smc'
-
+            u(:,ii) = relativeMotionSMC(xTruth(:,ii),xGuidance(:,ii),oec,...
+                smc.K,smc.d,smc.k,smc.a,smc.b0,smc.e);
     end
+    % Compute the costs
+    fuelUsed(ii) = fuelUsed(ii-1) + norm(u(:,ii));
+    lqrCost(ii) = lqrCost(ii-1) + xTruth(:,ii)'*Q*xTruth(:,ii) + u(:,ii)'*R*u(:,ii);
 end
 
 %% Plots
@@ -165,9 +182,25 @@ figure;
 for ii = 1:3
     subplot(3,1,ii);
     hold on;
-    plot(t,u(ii,:),'LineWidth',2);
+    plot(t,u(ii,:)*1000,'LineWidth',2);
     grid on;
-    ylabel([axLabels{ii},' [km/s^2]']);
+    ylabel([axLabels{ii},' [m/s^2]']);
 end
 xlabel('Time')
 sgtitle('Control Effort')
+
+% Fuel used
+figure;
+plot(t,fuelUsed*1000,'LineWidth',2);
+grid on;
+ylabel('[m/s]')
+xlabel('Time')
+title('Fuel Used')
+
+% LQR Cost
+figure;
+plot(t,lqrCost,'LineWidth',2);
+grid on;
+ylabel('')
+xlabel('Time')
+title('LQR Cost')

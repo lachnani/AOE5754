@@ -45,28 +45,32 @@ thetaDot = e*mu*sin(theta)/sqrt(mu*a*(1-e^2));
 % argument of latitude acceleration
 thetaDotDot = 2*mu*e*(1+cos(theta))^3*sin(theta)/(a^3*(1-e^2)^3);
 
-%% Compute accelerations
+%% Compute accelerations (vectorized for multi-column x)
 % See Eq (2.11) of Ref 1
 
 % Initialize state derivative
-xDot = [x(4:6);zeros(3,1)];
+xDot = zeros(size(x));
+xDot(1:3,:) = x(4:6,:);
 
-% Pre-allocations for speed
-murd = mu/((rc+x(1))^2+x(2)^2+x(3)^2)^(3/2);
-
-% Compute accelerations
-xDot(4) = 2*thetaDot*x(5)...
-        + thetaDotDot*x(2)...
-        + thetaDot^2*x(1)...
-        + mu/rc^2 ...
-        - (rc+x(1))*murd;
-
-xDot(5) = -2*thetaDot*x(4) ...
-        - thetaDotDot*x(1)...
-        + thetaDor^2*x(2)...
-        - x(2)*murd;
-
-xDot(6) = -x(3)*murd;
+[~,col] = size(x);
+for ii = 1:col
+    % Pre-allocations for speed
+    murd = mu./((rc+x(1,ii)).^2+x(2,ii).^2+x(3,ii).^2).^(3/2);
+    
+    % Compute accelerations
+    xDot(4,ii) = 2*thetaDot*x(5,ii)...
+            + thetaDotDot*x(2,ii)...
+            + thetaDot^2*x(1,ii)...
+            + mu/rc^2 ...
+            - (rc+x(1,ii)).*murd;
+    
+    xDot(5,ii) = -2*thetaDot*x(4,ii) ...
+            - thetaDotDot*x(1,ii)...
+            + thetaDot^2*x(2,ii)...
+            - x(2,ii).*murd;
+    
+    xDot(6,ii) = -x(3,ii).*murd;
+end
 
 
 end

@@ -49,7 +49,9 @@ z = xsi + K*eta;
 %% Compute control
 % See Eq (4.42) of Ref 1 
 
-u = -fb(eta,xsi) - K*eta - (1/(k-1))*(a*norm(d)+b0)*sat(z,e);
+% u = -fb(eta,xsi) - K*xsi - (1/(k-1))*(a*norm(d)+b0)*sat(-z,e);
+u = - K*xsi - (1/(k-1))*(a*norm(d)+b0)*sat(-z,e);
+% u = - K*xsi;
 
 end
 
@@ -60,7 +62,7 @@ function [xs] = sat(x,e)
 %function.
 
 % Initialize Output
-xs = sgn(x);
+xs = sign(x);
 
 % Indices for scaling
 indScale = abs(x) <= e;
