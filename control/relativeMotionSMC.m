@@ -46,7 +46,7 @@ mu = 398600.435507; % km^3/s^2
 %% Compute fb
 
 % fb = @(eta,xsi) A*x + N;
-xDot = nonlinearDynamics(mu,[x,xd],oec);
+xDot = nonlinearDynamics(mu,[x,xd],oec,zeros(3,2));
 fb = @(eta,xsi) xDot(4:6,1) - xDot(4:6,2);
 
 %% Calculate control using generic SMC

@@ -20,13 +20,19 @@ dtTransfer = 8*3600; % s
 dt = 10; % s
 
 % Dynamics
-dynamics = 'linear';
+dynamics = 'nonlinear';
 
 % Controller
-controller = 'smc';
+controller = 'lqr';
 
-% Disturbance acceleration (assumed to be a 3 sigma std value)
-disturbanceAccel = 1e-7*ones(3,1);
+% Disturbance
+disturbance = 'fixedEci';
+
+% Disturbance acceleration
+disturbanceAccelStd = 1e-7/3;
+disturbanceAccelMag = 1e-7;
+disturbanceRicAxis = ones(3,1);
+disturbanceEciAxis = [1;0;0];
 
 % Initial error 
 initStateError = [1;1;1;0;0;0]; 
@@ -61,6 +67,7 @@ RAAN = 95; % deg
 argp = 93; % deg
 nu = 300; % deg
 oec = [a,ecc,incl,RAAN,argp,nu];
+oec(3:6) = deg2rad(oec(3:6));
 
 % Mean motion
 nc = sqrt(mu_Earth/a^3);
@@ -102,6 +109,22 @@ xError(:,1) = xTruth(:,1) - xGuidance(:,1);
 % Initialize Control
 u = zeros(3,n);
 
+% Initialize Perturbations
+switch disturbance
+    case 'none'
+        aPert = zeros(3,n);
+    case 'randomWalk'
+        steps = disturbanceAccelStd*randn(3, n);
+        aPert = [zeros(1, 3); cumsum(steps', 1)]';
+    case 'random'
+        aPert = disturbanceAccelStd*randn(3, n);
+    case 'fixedRic'
+        aPert = repmat(disturbanceAccelMag*disturbanceRicAxis,[1,n]);
+    case 'fixedEci'
+        angEciToRic = t*nc;
+        aPert = disturbanceAccelMag*[cos(angEciToRic);sin(angEciToRic);zeros(1,n)];
+end
+
 % Save linear state function for speed
 [A,B,C,D] = linearStateSpace(nc);
 sys = ss(A,B,C,D);
@@ -125,6 +148,9 @@ for ii = 2:n
         case 'linear'
             xTruth(:,ii) = Ad*xTruth(:,ii-1) + Bd*u(:,ii-1);
         case 'nonlinear'
+            % Integrate nonlinear dynamics function and add random walk
+            xTruth(:,ii) = dt*(nonlinearDynamics(mu_Earth,xTruth(:,ii-1),oec,...
+                u(:,ii-1) + aPert(:,ii-1))) + xTruth(:,ii-1);
 
     end
     % Compute the state error

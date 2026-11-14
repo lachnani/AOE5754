@@ -1,9 +1,10 @@
-function [xDot] = nonlinearDynamics(mu,x,oec)
+function [xDot] = nonlinearDynamics(mu,x,oec,aExt)
 %NONLINEARDYNAMICS ODE for nonlinear relative equations of motion
 %   Inputs:
 %   - mu: gravitational parameter 
 %   - x: 6-DOF state vector
 %   - oec: chief classical orbit elements [a;e;i;RAAN;w;nu]
+%   - aExt: external force (control and perturbations)
 %
 %   Outputs:
 %   - xDot: 6-DOF state vector time derivative
@@ -21,6 +22,7 @@ arguments (Input)
     mu
     x
     oec
+    aExt
 end
 
 arguments (Output)
@@ -31,19 +33,26 @@ end
 
 a = oec(1); % Semi-major axis
 e = oec(2); % eccentricity
+nu = oec(6); % True anomaly
 theta = oec(5) + oec(6); % argument of latitude
 
 %% Compute derived chief orbit parameters
 % See Eq (2.5) of Ref 1
 
+% 1 + e*cos(nu)
+onePCosNu = 1 + e*cos(nu);
+
 % Chief position magnitude
-rc = a*(1-e^2)/(1+e*cos(theta));
+rc = a*(1-e^2)/(onePCosNu);
+
+% Mean motion
+n = sqrt(mu/a^3);
 
 % argument of latitude rate
-thetaDot = e*mu*sin(theta)/sqrt(mu*a*(1-e^2));
+thetaDot = n*(onePCosNu)^2/(1-e^2)^(3/2);
 
 % argument of latitude acceleration
-thetaDotDot = 2*mu*e*(1+cos(theta))^3*sin(theta)/(a^3*(1-e^2)^3);
+thetaDotDot = -2*n^2*e*sin(nu)*onePCosNu^3/(1-e^2)^3;
 
 %% Compute accelerations (vectorized for multi-column x)
 % See Eq (2.11) of Ref 1
@@ -70,6 +79,11 @@ for ii = 1:col
             - x(2,ii).*murd;
     
     xDot(6,ii) = -x(3,ii).*murd;
+end
+
+% Add external acceleration
+if isequal(size(aExt), [3, col])
+    xDot(4:6,:) = xDot(4:6,:) + aExt;
 end
 
 
