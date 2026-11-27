@@ -679,9 +679,39 @@ which is rank 6.
 \end_layout
 
 \begin_layout Subsection
-
-\lang american
 Perturbations
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Perturbations"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Several orbital perturbations yield disturbance accelerations which affect the system dynamics.
+ For close-proximity spacecraft rendezvous,
+ the most important perturbation is differential solar radiation pressure (SRP).
+ SRP is due to the physical pressure from Solar radiation on the spacecraft body.
+ Since the chief and deputy may be of different sizes,
+ the relative state is affected by differential SRP.
+ Over the course of an orbit,
+ the Sun will appear to rotate in the orbit frame with the orbit period.
+ The acceleration due to differential SRP can therefore be modeled as a sinusoid in the RIC frame:
+ 
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{d}\approx d\left[\begin{array}{c}
+\cos nt\\
+\sin nt\\
+0
+\end{array}\right]
+\end{equation}
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -842,7 +872,7 @@ for some positive definite gain matrix
  Forcing the dynamics along the sliding manifold to be Lyapunov stable leads to the control [Rogers,Khalil]
 \begin_inset Formula 
 \begin{equation}
-\boldsymbol{u}=-f\left(\delta\boldsymbol{\rho},\delta\dot{\boldsymbol{\rho}}\right)-K\delta\dot{\boldsymbol{\rho}}-\frac{1}{1-k}\left(a\left\Vert \boldsymbol{d}\right\Vert +b_{0}\right)\mathrm{sat}\left(\boldsymbol{z},\epsilon\right)
+\boldsymbol{u}=f\left(\boldsymbol{\rho}^{d},\dot{\boldsymbol{\rho}}^{d}\right)-f\left(\boldsymbol{\rho},\dot{\boldsymbol{\rho}}\right)-K\delta\dot{\boldsymbol{\rho}}-\frac{1}{1-k}\left(a\left\Vert \boldsymbol{d}\right\Vert +b_{0}\right)\mathrm{sat}\left(\boldsymbol{z},\epsilon\right)
 \end{equation}
 
 \end_inset
@@ -881,7 +911,7 @@ placement h
 alignment center
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
@@ -930,7 +960,645 @@ Results
 \end_layout
 
 \begin_layout Standard
-Scenario setup
+The LQR controller and SMC are assessed in a rendezvous and docking scenario.
+ The deputy maneuvers from a standoff position 
+\begin_inset Formula $\boldsymbol{\rho}_{0}=\left[0,-20,-5\right]^{T}$
+\end_inset
+
+km to the docked position 
+\begin_inset Formula $\boldsymbol{\rho}_{f}=\left[0,0,0\right]^{T}$
+\end_inset
+
+ in 8 hours.
+ The chief is assumed to be in geostationary orbit (GEO) such that the system natural period is 24 hours.
+ The reference trajectory 
+\begin_inset Formula $\boldsymbol{x}^{d}\left(t\right)$
+\end_inset
+
+ is computed using the linearized dynamics of Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:HCW"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+The controllers are assessed under both linear and nonlinear dynamics truth models.
+ In the linear model,
+ the truth states are propagated according to Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:HCW"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ with no disturbance accelerations.
+ In the nonlinear model,
+ the truth states are propagated according to Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:NERM"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ with the disturbance accelerations discussed in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Perturbations"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+.
+ Furthermore,
+ the chief is assumed to be in a slightly eccentric orbit with 
+\begin_inset Formula $e=0.01$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Simulation-Truth-Parameters"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ shows the simulation parameters for the truth dynamics.
+ Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:LQR-Parameters"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ shows the LQR controller parameters.
+ Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:SMC-Parameters"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ shows the SMC parameters.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement htbp
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Simulation Truth Parameters
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Simulation-Truth-Parameters"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="0pt">
+<column alignment="center" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Value
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Chief mean motion 
+\begin_inset Formula $n$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+7.3349e-05 
+\begin_inset Formula $\frac{\mathrm{rad}}{\mathrm{s}}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Chief eccentricity 
+\begin_inset Formula $e$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.01
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Initial State Error 
+\begin_inset Formula $\delta\boldsymbol{\rho}_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\left[1,1,1\right]^{T}$
+\end_inset
+
+ km
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Disturbance Magnitude 
+\begin_inset Formula $d$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1e-7 
+\begin_inset Formula $\frac{\mathrm{km}}{\mathrm{s^{2}}}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement htbp
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+LQR Controller Parameters
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:LQR-Parameters"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="3" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="0pt">
+<column alignment="center" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Value
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+State Penalty 
+\begin_inset Formula $Q$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\left[\begin{array}{cc}
+1e-6\boldsymbol{I} & \boldsymbol{0}\\
+\boldsymbol{0} & 1e-3\boldsymbol{I}
+\end{array}\right]$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Input Penalty 
+\begin_inset Formula $R$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1e-6\boldsymbol{I}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement htbp
+alignment document
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+SMC Parameters
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:SMC-Parameters"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="6" columns="2">
+<features tabularvalignment="middle">
+<column alignment="center" valignment="top" width="0pt">
+<column alignment="center" valignment="top" width="0pt">
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Value
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Rate Gain 
+\begin_inset Formula $K$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $1e-3\boldsymbol{I}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Disturbance Scaling Parameter 
+\begin_inset Formula $k$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0.99
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Disturbance Scaling Parameter 
+\begin_inset Formula $a$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Disturbance Bias Parameter 
+\begin_inset Formula $b_{0}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1e-7
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+
+\begin_inset Formula $\boldsymbol{I}$
+\end_inset
+
+
+\family default
+\series default
+\shape default
+\size default
+\emph default
+\nospellcheck default
+\bar default
+\strikeout default
+\xout default
+\uuline default
+\uwave default
+\noun default
+\color inherit
+ 
+\begin_inset Formula $\frac{\mathrm{km}}{\mathrm{s^{2}}}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Saturation Region 
+\begin_inset Formula $\epsilon$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1e-2
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection

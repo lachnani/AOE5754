@@ -20,7 +20,7 @@ dtTransfer = 8*3600; % s
 dt = 10; % s
 
 % Dynamics
-dynamics = 'nonlinear';
+dynamics = 'linear';
 
 % Controller
 controller = 'lqr';
