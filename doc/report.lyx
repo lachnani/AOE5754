@@ -1,0 +1,985 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass IEEEtran
+\begin_preamble
+% for subfigures/subtables
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{cuted}
+\end_preamble
+\options conference
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures false
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command bibtex
+\index_command default
+\float_placement tbh
+\float_alignment class
+\paperfontsize default
+\spacing single
+\use_hyperref true
+\pdf_title "Your Title"
+\pdf_author "Your Name"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks false
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref false
+\pdf_pdfusetitle false
+\pdf_quoted_options "pdfpagelayout=OneColumn, pdfnewwindow=true, pdfstartview=XYZ, plainpages=false"
+\papersize default
+\use_geometry false
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 2
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+This is a template \SpecialChar LyX
+ file for conference articles of conferences organized by the Institute of Electrical and Electronics Engineers (IEEE).
+ For IEEE journal articles,
+ see the template file 
+\emph on
+IEEEtran-Journal.lyx
+\emph default
+.
+ For general info see 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://wiki.lyx.org/Examples/IEEE
+\end_layout
+
+\end_inset
+
+.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+It is important that you use the correct document class options for your document..
+ These are explained in the IEEEtran documentation:
+ 
+\begin_inset Flex URL
+status open
+
+\begin_layout Plain Layout
+
+https://mirrors.ctan.org/macros/latex/contrib/IEEEtran/IEEEtran_HOWTO.pdf
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Title
+
+\lang american
+LQR and Sliding Mode Controllers for Spacecraft Rendezvous
+\end_layout
+
+\begin_layout Author
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+the standard way:
+ 
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex Author Name
+status open
+
+\begin_layout Plain Layout
+Hakim Lachnani
+\end_layout
+
+\end_inset
+
+
+\begin_inset Flex Author Affiliation
+status collapsed
+
+\begin_layout Plain Layout
+Virginia Tech
+\begin_inset Newline newline
+\end_inset
+
+Blacksburg,
+ VA
+\begin_inset Newline newline
+\end_inset
+
+Email:
+ lachnanih@vt.edu
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Abstract
+
+\lang american
+This project implements and compares controllers for closed-loop spacecraft formation flying.
+ Spacecraft formation flying,
+ or rendezvous and proximity operations (RPO),
+ involves spacecraft performing operations about one another.
+ This project compares an optimal linear controller,
+ the Linear-Quadratic-Regulator (LQR),
+ to a robust nonlinear controller,
+ the sliding mode controller.
+ The objective is to determine which controller is best suited to realistic RPO scenarios.
+ Minimizing fuel use is key for space missions,
+ so an optimal controller such as LQR is preferable.
+ However,
+ the true dynamics are nonlinear,
+ and a nonlinear controller is expected to provide a wider operating range.
+\end_layout
+
+\begin_layout Peer Review Title
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Don't add text here!
+\end_layout
+
+\end_inset
+
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+required if you use the document class option 
+\family sans
+peerreview
+\family default
+,
+ must otherwise not be used
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Introduction
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+Spacecraft formation flying,
+ or rendezvous and proximity operations (RPO),
+ involves spacecraft performing operations about one another.
+ In servicing operations,
+ the spacecraft being serviced is quiescent and is referred to as the chief,
+ while the spacecraft performing the service is controlled and is referred to as the deputy.
+ The goal of the deputy's controller is to maintain the nominal guidance trajectory or formation.
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+This project compares an optimal linear controller,
+ the Linear-Quadratic-Regulator (LQR),
+ to a robust nonlinear controller,
+ the sliding mode controller.
+ The objective is to determine which controller is best suited to realistic RPO scenarios.
+ Minimizing fuel use is key for space missions,
+ so an optimal controller such as LQR is preferable.
+ However,
+ the true dynamics are nonlinear,
+ and a nonlinear controller is expected to provide a wider operating range.
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+The controllers are tested with both linear and nonlinear truth models.
+ The higher-fidelity nonlinear model reveals if and where the linear controller struggles.
+ It is expected that the LQR performs best in the linear environment and worse in the nonlinear environment,
+ while the sliding mode controller is robust in both environments.
+ For each environment,
+ a transfer scenario is run which involves moving from a standoff position to a docking configuration.
+ The controllers are evaluated and compared using several metrics including fuel use and LQR cost.
+\end_layout
+
+\begin_layout Section
+System Dynamics
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+The relative trajectory between the chief and deputy spacecraft is expressed in the Radial-In-Track-Cross-Track (RIC) frame,
+ which is a rotating orbit frame centered on the chief as shown in Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:RIC"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ below.
+ 
+\lang english
+The position of the deputy relative to the chief is given by 
+\begin_inset Formula $\boldsymbol{\rho}=x\hat{\boldsymbol{o}}_{r}+y\hat{\boldsymbol{o}}_{i}+z\hat{\boldsymbol{o}}_{c}$
+\end_inset
+
+ in the RIC frame.
+ The full state vector contains the relative position and velocity:
+ 
+\begin_inset Formula $\boldsymbol{x}=\left[\begin{array}{cc}
+\boldsymbol{\rho} & \dot{\boldsymbol{\rho}}\end{array}\right]^{T}=\left[x,y,z,\dot{x},\dot{y},\dot{z}\right]^{T}$
+\end_inset
+
+.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset Float figure
+placement h
+alignment center
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+
+\lang american
+\begin_inset Graphics
+	filename figs/rectilinearRicFrame.png
+	scale 40
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+
+\lang american
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\lang american
+Radial-In-Track-Cross-Track (RIC) Frame
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:RIC"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Nonlinear Dynamics
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $\boldsymbol{r}_{c}$
+\end_inset
+
+ be the absolute position of the chief spacecraft with respect to the Earth.
+ The deputy position is 
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{r}_{d}=\boldsymbol{r}_{c}+\boldsymbol{\rho}=\left[\begin{array}{c}
+r_{c}+x\\
+y\\
+z
+\end{array}\right]
+\end{equation}
+
+\end_inset
+
+Both the chief and deputy experience independent orbital dynamics about the Earth governed by Newton's law of universal gravitation:
+ 
+\begin_inset Formula 
+\begin{equation}
+\ddot{\boldsymbol{r}}=-\frac{\mu}{r^{3}}\boldsymbol{r}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\mu$
+\end_inset
+
+ is the Earth's standard gravitational parameter.
+ The exact nonlinear equations of relative motion in the RIC frame are given by [Shaub]
+\begin_inset Formula 
+\begin{equation}
+\begin{array}{rcl}
+\ddot{x} & = & 2\dot{f}\left(\dot{y}-y\frac{\dot{r}_{c}}{r_{c}}\right)+x\dot{f}^{2}+\frac{\mu}{r_{c}^{2}}-\frac{\mu}{r_{d}^{3}}\left(r_{c}+x\right)+u_{x}\\
+\ddot{y} & = & -2\dot{f}\left(\dot{x}-x\frac{\dot{r}_{c}}{r_{c}}\right)+y\dot{f}^{2}-\frac{\mu}{r_{d}^{3}}y+u_{y}\\
+\ddot{z} & = & -\frac{\mu}{r_{d}^{3}}z+u_{z}
+\end{array}\label{eq:NERM}
+\end{equation}
+
+\end_inset
+
+where the true anomaly rate 
+\begin_inset Formula $\dot{f}$
+\end_inset
+
+ is the orbital rotation rate of the RIC frame and 
+\begin_inset Formula $\boldsymbol{u}=\left[u_{x},u_{y},u_{z}\right]^{T}$
+\end_inset
+
+ are external accelerations due to control or perturbations.
+\end_layout
+
+\begin_layout Subsection
+Linear Dynamics
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+In the RIC frame,
+ the nonlinear equations of motion can be linearized about a circular chief while assuming small separations.
+ First,
+ assume the chief spacecraft is on a circular orbit.
+ This means the chief has a constant radius and orbit rate,
+ yielding 
+\begin_inset Formula $\dot{r}_{c}=0$
+\end_inset
+
+ and 
+\begin_inset Formula 
+\begin{equation}
+\dot{f}=n=\frac{2\pi}{P}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $P$
+\end_inset
+
+ is the orbit period.
+ 
+\begin_inset Formula $n$
+\end_inset
+
+ is called the mean motion.
+ Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:NERM"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ then reduces to 
+\begin_inset Formula 
+\begin{equation}
+\begin{array}{rcl}
+\ddot{x} & = & 2n\dot{y}+xn^{2}+\frac{\mu}{r_{c}^{2}}-\frac{\mu}{r_{d}^{3}}\left(r_{c}+x\right)+u_{x}\\
+\ddot{y} & = & -2n\dot{x}+yn^{2}-\frac{\mu}{r_{d}^{3}}y+u_{y}\\
+\ddot{z} & = & -\frac{\mu}{r_{d}^{3}}z+u_{z}
+\end{array}\label{eq:CERM}
+\end{equation}
+
+\end_inset
+
+These equations can be further simplified by assuming the deputy is close to the chief relative to the orbit radius.
+ The 
+\begin_inset Formula $r_{d}$
+\end_inset
+
+ term can then be simplified as 
+\begin_inset Formula 
+\begin{equation}
+\begin{array}{rcl}
+r_{d} & = & \sqrt{\left(r_{c}+x\right)^{2}+y^{2}+z^{2}}\\
+ & = & r_{c}\sqrt{1+2\frac{x}{r_{c}}+\frac{x^{2}+y^{2}+z^{2}}{r_{c}^{2}}}\\
+ & \approx & r_{c}\sqrt{1+2\frac{x}{r_{c}}}
+\end{array}
+\end{equation}
+
+\end_inset
+
+Substituting into 
+\begin_inset Formula $\mu/r_{d}^{3}$
+\end_inset
+
+ and preserving the first-order term gives 
+\begin_inset Formula 
+\begin{equation}
+\frac{\mu}{r_{d}^{3}}\approx\frac{\mu}{r_{c}^{3}}\left(1-3\frac{x}{r_{c}}\right)
+\end{equation}
+
+\end_inset
+
+Neglecting the higher-order terms and recognizing that 
+\begin_inset Formula $\mu/r_{c}^{3}=n^{2}$
+\end_inset
+
+,
+ Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:CERM"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ now simplifies to 
+\begin_inset Formula 
+\begin{equation}
+\begin{array}{rcl}
+\ddot{x} & = & 2n\dot{y}+3n^{2}x+u_{x}\\
+\ddot{y} & = & -2n\dot{x}+u_{y}\\
+\ddot{z} & = & -n^{2}z+u_{z}
+\end{array}\label{eq:HCW}
+\end{equation}
+
+\end_inset
+
+These are known as the Hill-Clohessy-Wiltshire (HCW) equations [#].
+ They can be written in state space form
+\begin_inset Formula 
+\begin{equation}
+\dot{\boldsymbol{x}}=A\boldsymbol{x}+B\boldsymbol{u}
+\end{equation}
+
+\end_inset
+
+with 
+\begin_inset Formula 
+\begin{equation}
+A=\left[\begin{array}{cccccc}
+0 & 0 & 0 & 1 & 0 & 0\\
+0 & 0 & 0 & 0 & 1 & 0\\
+0 & 0 & 0 & 0 & 0 & 1\\
+3n^{2} & 0 & 0 & 0 & 2n & 0\\
+0 & 0 & 0 & -2n & 0 & 0\\
+0 & 0 & -n^{2} & 0 & 0 & 0
+\end{array}\right]
+\end{equation}
+
+\end_inset
+
+and 
+\begin_inset Formula 
+\begin{equation}
+B=\left[\begin{array}{ccc}
+0 & 0 & 0\\
+0 & 0 & 0\\
+0 & 0 & 0\\
+1 & 0 & 0\\
+0 & 1 & 0\\
+0 & 0 & 1
+\end{array}\right]
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+A linear system is controllable if and only if the controllability matrix 
+\begin_inset Formula 
+\begin{equation}
+\mathcal{C}=\left[\begin{array}{ccccc}
+B & AB & A^{2}B & \cdots & A^{n-1}B\end{array}\right]
+\end{equation}
+
+\end_inset
+
+is rank 
+\begin_inset Formula $n$
+\end_inset
+
+.
+ For the HCW system,
+ the controllability matrix is 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+begin{strip}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Formula 
+\begin{equation}
+\mathcal{C}=\left[\begin{array}{cccccccccccccccccc}
+0 & 0 & 0 & 1 & 0 & 0 & 0 & 2n & 0 & -n^{2} & 0 & 0 & 0 & -2n^{3} & 0 & n^{4} & 0 & 0\\
+0 & 0 & 0 & 0 & 1 & 0 & -2n & 0 & 0 & 0 & -4n^{2} & 0 & 2n^{3} & 0 & 0 & 0 & 4n^{4} & 0\\
+0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & -n^{2} & 0 & 0 & 0 & 0 & 0 & n^{4}\\
+1 & 0 & 0 & 0 & 2n & 0 & -n^{2} & 0 & 0 & 0 & -2n^{3} & 0 & n^{4} & 0 & 0 & 0 & 2n^{5} & 0\\
+0 & 1 & 0 & -2n & 0 & 0 & 0 & -4n^{2} & 0 & 2n^{3} & 0 & 0 & 0 & 4n^{4} & 0 & -2n^{5} & 0 & 0\\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & -n^{2} & 0 & 0 & 0 & 0 & 0 & n^{4} & 0 & 0 & 0
+\end{array}\right]
+\end{equation}
+
+\end_inset
+
+
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+end{strip}
+\end_layout
+
+\end_inset
+
+which is rank 6.
+ Since 
+\begin_inset Formula $\mathcal{C}$
+\end_inset
+
+ is full row rank,
+ the linear system is controllable.
+\end_layout
+
+\begin_layout Subsection
+
+\lang american
+Perturbations
+\end_layout
+
+\begin_layout Section
+Controllers
+\end_layout
+
+\begin_layout Subsection
+Linear-Quadratic-Regulator
+\end_layout
+
+\begin_layout Standard
+The linear-quadratic-regulator (LQR) controller provides linear state feedback in the form 
+\begin_inset Formula $\boldsymbol{u}=-K\boldsymbol{x}$
+\end_inset
+
+.
+ The LQR gain 
+\begin_inset Formula $K$
+\end_inset
+
+ is chosen to minimize the infinite-horizon cost 
+\begin_inset Formula 
+\begin{equation}
+J\left(\boldsymbol{u},\boldsymbol{x}_{0}\right)=\int_{0}^{\infty}\left(\boldsymbol{x}^{T}Q\boldsymbol{x}+\boldsymbol{u}^{T}R\boldsymbol{u}\right)dt
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $Q$
+\end_inset
+
+ and 
+\begin_inset Formula $R$
+\end_inset
+
+ are positive definite weighting matrices for the state and input penalties respectively.
+ The optimal gain 
+\begin_inset Formula $K$
+\end_inset
+
+ is found by solving the algebraic Ricatti equation 
+\begin_inset Formula $A^{T}P+PA-PBR^{-1}B^{T}P+Q=0$
+\end_inset
+
+ for 
+\begin_inset Formula $P$
+\end_inset
+
+ and then computing 
+\begin_inset Formula $K=R^{-1}B^{T}P$
+\end_inset
+
+.
+ Since the linear system is controllable,
+ there exists a unique LQR gain 
+\begin_inset Formula $K$
+\end_inset
+
+ for every 
+\begin_inset Formula $Q$
+\end_inset
+
+ and 
+\begin_inset Formula $R$
+\end_inset
+
+ pair.
+\end_layout
+
+\begin_layout Subsection
+Sliding Mode
+\end_layout
+
+\begin_layout Standard
+The sliding mode controller (SMC) is a nonlinear robust controller which achieves Lyapunov stability when the system uncertainties are structured and bounded,
+ as they are for relative motion.
+ The SMC achieves finite-time convergence to a sliding surface and then asymptotic convergence along the sliding surface to the origin.
+ The SMC provides three control terms:
+ a nonlinear feedforward term,
+ a rate feedback term,
+ and a disturbance cancellation term.
+ The disturbance cancellation term requires knowledge of the maximum disturbance acceleration magnitude.
+ Rogers [#] developed the sliding mode controller for the nonlinear equations of relative motion in Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:NERM"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ which is used in this work.
+ 
+\end_layout
+
+\begin_layout Standard
+Consider a reference tracking system where the position tracking error is 
+\begin_inset Formula $\delta\boldsymbol{\rho}=\boldsymbol{\rho}-\boldsymbol{\rho}^{d}$
+\end_inset
+
+ for some desired relative state 
+\begin_inset Formula $\boldsymbol{\rho}^{d}$
+\end_inset
+
+.
+ The rate tracking error is 
+\begin_inset Formula $\delta\dot{\boldsymbol{\rho}}=\dot{\boldsymbol{\rho}}-\dot{\boldsymbol{\rho}}^{d}$
+\end_inset
+
+.
+ The tracking error dynamics are given by 
+\begin_inset Formula 
+\begin{equation}
+\delta\ddot{\boldsymbol{\rho}}=f\left(\boldsymbol{\rho},\dot{\boldsymbol{\rho}}\right)+G\boldsymbol{u}+\boldsymbol{d}-\ddot{\boldsymbol{\rho}}^{d}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $f\left(\boldsymbol{\rho},\dot{\boldsymbol{\rho}}\right)$
+\end_inset
+
+ is the unforced portion of Eq.
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "eq:NERM"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ and 
+\begin_inset Formula $\boldsymbol{d}$
+\end_inset
+
+ is the disturbance acceleration.
+ Define the sliding manifold to be 
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{z}=\delta\dot{\boldsymbol{\rho}}+K\delta\boldsymbol{\rho}
+\end{equation}
+
+\end_inset
+
+for some positive definite gain matrix 
+\begin_inset Formula $K$
+\end_inset
+
+.
+ Forcing the dynamics along the sliding manifold to be Lyapunov stable leads to the control [Rogers,Khalil]
+\begin_inset Formula 
+\begin{equation}
+\boldsymbol{u}=-f\left(\delta\boldsymbol{\rho},\delta\dot{\boldsymbol{\rho}}\right)-K\delta\dot{\boldsymbol{\rho}}-\frac{1}{1-k}\left(a\left\Vert \boldsymbol{d}\right\Vert +b_{0}\right)\mathrm{sat}\left(\boldsymbol{z},\epsilon\right)
+\end{equation}
+
+\end_inset
+
+The saturation function 
+\begin_inset Formula $\mathrm{sat}\left(\boldsymbol{z},\epsilon\right)$
+\end_inset
+
+ is an approximation to the signum function with a linear transition to prevent controller chattering.
+ 
+\begin_inset Formula $K,k,a,b_{0},\epsilon$
+\end_inset
+
+ are all user defined input parameters.
+ Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:SMC"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ shows the effect of the SMC.
+ The trajectory first approaches the sliding manifold and then converges along it.
+ 
+\end_layout
+
+\begin_layout Standard
+
+\lang american
+\begin_inset Float figure
+placement h
+alignment center
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+
+\lang american
+\begin_inset Graphics
+	filename figs/smc.png
+	scale 60
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\align center
+
+\lang american
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+
+\lang american
+Sliding Mode Control
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:SMC"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Results
+\end_layout
+
+\begin_layout Standard
+Scenario setup
+\end_layout
+
+\begin_layout Subsection
+Linear Dynamics Results
+\end_layout
+
+\begin_layout Subsection
+Nonlinear Dynamics Results
+\end_layout
+
+\begin_layout Section
+Conclusions
+\end_layout
+
+\begin_layout Standard
+bla bla
+\end_layout
+
+\begin_layout Appendices
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Don't add text here!
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Remember though that your final submission is supposed to have all the bibliography entries embedded in the \SpecialChar LaTeX
+-file.
+ This means you eventually have to copy the .bbl file into the latex file and remove the bibtex lines.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\end_layout
+
+\end_body
+\end_document
