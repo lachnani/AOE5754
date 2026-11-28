@@ -304,13 +304,72 @@ The controllers are tested with both linear and nonlinear truth models.
  The controllers are evaluated and compared using several metrics including fuel use and LQR cost.
 \end_layout
 
-\begin_layout Section
-System Dynamics
-\end_layout
-
 \begin_layout Standard
 
 \lang american
+Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:System-Dynamics"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ first presents both the nonlinear and linear system dynamics and then establishes the controllability of the linear system.
+ Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Controllers"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ constructs the LQR controller and the sliding mode controller.
+ Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Results"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ introduces the test scenario and presents simulation results using both linear and nonlinear system dynamics.
+ Finally,
+ Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Conclusions"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ makes recommendations for future space missions based on the simulation results.
+\end_layout
+
+\begin_layout Section
+System Dynamics
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:System-Dynamics"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
 The relative trajectory between the chief and deputy spacecraft is expressed in the Radial-In-Track-Cross-Track (RIC) frame,
  which is a rotating orbit frame centered on the chief as shown in Figure 
 \begin_inset CommandInset ref
@@ -324,9 +383,7 @@ nolink "false"
 \end_inset
 
  below.
- 
-\lang english
-The position of the deputy relative to the chief is given by 
+ The position of the deputy relative to the chief is given by 
 \begin_inset Formula $\boldsymbol{\rho}=x\hat{\boldsymbol{o}}_{r}+y\hat{\boldsymbol{o}}_{i}+z\hat{\boldsymbol{o}}_{c}$
 \end_inset
 
@@ -429,7 +486,15 @@ where
 \end_inset
 
  is the Earth's standard gravitational parameter.
- The exact nonlinear equations of relative motion in the RIC frame are given by [Shaub]
+ The exact nonlinear equations of relative motion in the RIC frame are given by 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Schaub2026"
+literal "false"
+
+\end_inset
+
+
 \begin_inset Formula 
 \begin{equation}
 \begin{array}{rcl}
@@ -568,7 +633,15 @@ nolink "false"
 
 \end_inset
 
-These are known as the Hill-Clohessy-Wiltshire (HCW) equations [#].
+These are known as the Hill-Clohessy-Wiltshire (HCW) equations 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Clohessy1960,Hill1878"
+literal "false"
+
+\end_inset
+
+.
  They can be written in state space form
 \begin_inset Formula 
 \begin{equation}
@@ -716,6 +789,13 @@ Several orbital perturbations yield disturbance accelerations which affect the s
 
 \begin_layout Section
 Controllers
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Controllers"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -754,7 +834,11 @@ where
 \end_inset
 
  is found by solving the algebraic Ricatti equation 
-\begin_inset Formula $A^{T}P+PA-PBR^{-1}B^{T}P+Q=0$
+\begin_inset Formula 
+\begin{equation}
+A^{T}P+PA-PBR^{-1}B^{T}P+Q=0
+\end{equation}
+
 \end_inset
 
  for 
@@ -762,11 +846,14 @@ where
 \end_inset
 
  and then computing 
-\begin_inset Formula $K=R^{-1}B^{T}P$
+\begin_inset Formula 
+\begin{equation}
+K=R^{-1}B^{T}P
+\end{equation}
+
 \end_inset
 
-.
- Since the linear system is controllable,
+Since the linear system is controllable,
  there exists a unique LQR gain 
 \begin_inset Formula $K$
 \end_inset
@@ -795,7 +882,15 @@ The sliding mode controller (SMC) is a nonlinear robust controller which achieve
  a rate feedback term,
  and a disturbance cancellation term.
  The disturbance cancellation term requires knowledge of the maximum disturbance acceleration magnitude.
- Rogers [#] developed the sliding mode controller for the nonlinear equations of relative motion in Eq.
+ Rogers 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Rogers2016"
+literal "false"
+
+\end_inset
+
+ developed the sliding mode controller for the nonlinear equations of relative motion in Eq.
  
 \begin_inset CommandInset ref
 LatexCommand ref
@@ -869,7 +964,15 @@ for some positive definite gain matrix
 \end_inset
 
 .
- Forcing the dynamics along the sliding manifold to be Lyapunov stable leads to the control [Rogers,Khalil]
+ Forcing the dynamics along the sliding manifold to be Lyapunov stable leads to the control 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "Rogers2016,Khalil2002"
+literal "false"
+
+\end_inset
+
+
 \begin_inset Formula 
 \begin{equation}
 \boldsymbol{u}=f\left(\boldsymbol{\rho}^{d},\dot{\boldsymbol{\rho}}^{d}\right)-f\left(\boldsymbol{\rho},\dot{\boldsymbol{\rho}}\right)-K\delta\dot{\boldsymbol{\rho}}-\frac{1}{1-k}\left(a\left\Vert \boldsymbol{d}\right\Vert +b_{0}\right)\mathrm{sat}\left(\boldsymbol{z},\epsilon\right)
@@ -957,6 +1060,13 @@ name "fig:SMC"
 
 \begin_layout Section
 Results
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Results"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -1602,6 +1712,20 @@ Saturation Region
 
 \end_layout
 
+\begin_layout Standard
+All code written and used for this work is available in github:
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "https://github.com/lachnani/AOE5754"
+target "https://github.com/lachnani/AOE5754"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Subsection
 Linear Dynamics Results
 \end_layout
@@ -1657,15 +1781,13 @@ nolink "false"
  show the guidance error,
  control effort,
  fuel use,
- and LQR cost for both controllers under the linear dynamics.
+ and LQR cost respectively for both controllers under the linear dynamics.
  As stated above,
  both controllers achieve nearly the same LQR cost.
  The LQR cost is slightly higher for the SMC because the LQR controller is already LQR cost optimal.
- The LQR controller use 15% less fuel than the SMC;
+ The LQR controller uses 15% less fuel than the SMC;
  a significant savings!
- Furthermore,
- the LQR controller converges faster,
- despite some slight overshoot.
+ The LQR controller experiences very slight overshoot relative to the SMC.
  The linear dynamics results confirm what is expected from theory:
  for a linear system,
  the LQR controller is optimal.
@@ -1918,7 +2040,7 @@ nolink "false"
 
  show the control effort,
  fuel use,
- and LQR cost for both controllers under the nonlinear dynamics.
+ and LQR cost respectively for both controllers under the nonlinear dynamics.
  The same broad trends carry over from the linear results:
  the SMC achieves nearly the same LQR cost as the LQR controller,
  but with higher fuel use.
@@ -2156,10 +2278,46 @@ name "fig:Nonlinear-Dynamics:-LQR"
 
 \begin_layout Section
 Conclusions
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Conclusions"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
-bla bla
+The LQR controller and SMC have been compared in the context of spacecraft rendezvous.
+ Simulation results show that the LQR controller is more fuel efficient,
+ with or without disturbances.
+ However,
+ when disturbances such as differential SRP are considered,
+ the SMC provides lower steady-state error.
+ 
+\end_layout
+
+\begin_layout Standard
+It is therefore recommended that both controllers be implemented on board,
+ and that they be switched depending on the use case.
+ For long-range rendezvous where state errors are acceptable and minimizing fuel use is paramount,
+ use the LQR controller.
+ For close-range rendezvous where collision risks are present,
+ use a robust controller such as the SMC.
+\end_layout
+
+\begin_layout Standard
+All code written and used for this work is available on github:
+ 
+\begin_inset CommandInset href
+LatexCommand href
+name "https://github.com/lachnani/AOE5754"
+target "https://github.com/lachnani/AOE5754"
+literal "false"
+
+\end_inset
+
+.
 \end_layout
 
 \begin_layout Appendices
@@ -2184,6 +2342,19 @@ Remember though that your final submission is supposed to have all the bibliogra
 -file.
  This means you eventually have to copy the .bbl file into the latex file and remove the bibtex lines.
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset CommandInset bibtex
+LatexCommand bibtex
+btprint "btPrintCited"
+bibfiles "references"
+options "plain"
+encoding "default"
 
 \end_inset
 
