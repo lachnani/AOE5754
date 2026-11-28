@@ -1078,6 +1078,7 @@ nolink "false"
 \end_inset
 
  shows the SMC parameters.
+ The controller gains have been tuned to achieve the same LQR cost under the linear model.
 \end_layout
 
 \begin_layout Standard
@@ -1605,8 +1606,552 @@ Saturation Region
 Linear Dynamics Results
 \end_layout
 
+\begin_layout Standard
+Figures 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Linear-Dynamics:-Guidance"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Linear-Dynamics:-Control"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Linear-Dynamics:-Fuel"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Linear-Dynamics:-LQR"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ show the guidance error,
+ control effort,
+ fuel use,
+ and LQR cost for both controllers under the linear dynamics.
+ As stated above,
+ both controllers achieve nearly the same LQR cost.
+ The LQR cost is slightly higher for the SMC because the LQR controller is already LQR cost optimal.
+ The LQR controller use 15% less fuel than the SMC;
+ a significant savings!
+ Furthermore,
+ the LQR controller converges faster,
+ despite some slight overshoot.
+ The linear dynamics results confirm what is expected from theory:
+ for a linear system,
+ the LQR controller is optimal.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/lin_guidanceErr.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Linear Dynamics:
+ Guidance Error
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Linear-Dynamics:-Guidance"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/lin_cntrl.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Linear Dynamics:
+ Control Effort
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Linear-Dynamics:-Control"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/lin_fuelUse.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Linear Dynamics:
+ Fuel Use
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Linear-Dynamics:-Fuel"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/lin_lqr.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Linear Dynamics:
+ LQR Cost
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Linear-Dynamics:-LQR"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Subsection
 Nonlinear Dynamics Results
+\end_layout
+
+\begin_layout Standard
+Figures 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nonlinear-Dynamics:-Guidance"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ shows the guidance error under the nonlinear dynamics;
+ Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nonlinear-Dynamics:-Guidance-1"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ shows a zoomed in plot of the same data.
+ Figures 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nonlinear-Dynamics:-Control"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nonlinear-Dynamics:-Fuel"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+,
+ and 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Nonlinear-Dynamics:-LQR"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+
+\end_inset
+
+ show the control effort,
+ fuel use,
+ and LQR cost for both controllers under the nonlinear dynamics.
+ The same broad trends carry over from the linear results:
+ the SMC achieves nearly the same LQR cost as the LQR controller,
+ but with higher fuel use.
+ However,
+ upon inspection of the guidance errors,
+ we see that only the SMC controller maintains near-zero error.
+ The LQR controller is driven away by disturbances while the SMC proactively counters them.
+ As a result,
+ while the LQR controller is generally more efficient,
+ the SMC is recommended for high-precision applications where the error tolerance is particularly low.
+ In practice,
+ spacecraft rendezvous missions should use a fuel efficient controller such as LQR when distances are large and then switch to a robust controller such as SMC when docking and collision risks are high.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/nl_guidanceErr.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Nonlinear Dynamics:
+ Guidance Error
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Nonlinear-Dynamics:-Guidance"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/nl_guidanceErr_zoom.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Nonlinear Dynamics:
+ Guidance Error (Zoomed In)
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Nonlinear-Dynamics:-Guidance-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/nl_cntrl.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Nonlinear Dynamics:
+ Control Effort
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Nonlinear-Dynamics:-Control"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/nl_fuelUse.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Nonlinear Dynamics:
+ Fuel Use
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Nonlinear-Dynamics:-Fuel"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement document
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+	filename figs/nl_lqr.png
+	scale 55
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Nonlinear Dynamics:
+ LQR Cost
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Nonlinear-Dynamics:-LQR"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section

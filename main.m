@@ -20,10 +20,10 @@ dtTransfer = 8*3600; % s
 dt = 10; % s
 
 % Dynamics
-dynamics = 'linear';
+dynamics = 'nonlinear';
 
 % Controller
-controller = 'lqr';
+controller = {'lqr','smc'};
 
 % Disturbance
 disturbance = 'fixedEci';
@@ -98,81 +98,93 @@ end
 
 %% Run simulation
 
-% Initialize truth
-xTruth = zeros(6,n);
-xTruth(:,1) = x0 + initStateError;
+for kk = 1:length(controller)
 
-% Initialize Error
-xError = zeros(6,n);
-xError(:,1) = xTruth(:,1) - xGuidance(:,1);
-
-% Initialize Control
-u = zeros(3,n);
-
-% Initialize Perturbations
-switch disturbance
-    case 'none'
-        aPert = zeros(3,n);
-    case 'randomWalk'
-        steps = disturbanceAccelStd*randn(3, n);
-        aPert = [zeros(1, 3); cumsum(steps', 1)]';
-    case 'random'
-        aPert = disturbanceAccelStd*randn(3, n);
-    case 'fixedRic'
-        aPert = repmat(disturbanceAccelMag*disturbanceRicAxis,[1,n]);
-    case 'fixedEci'
-        angEciToRic = t*nc;
-        aPert = disturbanceAccelMag*[cos(angEciToRic);sin(angEciToRic);zeros(1,n)];
-end
-
-% Save linear state function for speed
-[A,B,C,D] = linearStateSpace(nc);
-sys = ss(A,B,C,D);
-sysd = c2d(sys, dt, 'zoh');
-[Ad, Bd, Cd, Dd] = ssdata(sysd);
-
-% Compute LQR gain
-[K,P,poles] = lqr(A,B,Q,R);
-
-% Pre-allocate accumulators
-fuelUsed = zeros(1,n);
-lqrCost = zeros(1,n);
-lqrCost(1) = xTruth(:,1)'*Q*xTruth(:,1);
-
-% Simulate dynamics
-for ii = 2:n
-    % Propagate chief state to the next epoch
-    oec(6) = propagateTrueAnomaly(oec(1),oec(2),nc,oec(6),dt);
-    % Propagate relative state to the next epoch
-    switch dynamics
-        case 'linear'
-            xTruth(:,ii) = Ad*xTruth(:,ii-1) + Bd*u(:,ii-1);
-        case 'nonlinear'
-            % Integrate nonlinear dynamics function and add random walk
-            xTruth(:,ii) = dt*(nonlinearDynamics(mu_Earth,xTruth(:,ii-1),oec,...
-                u(:,ii-1) + aPert(:,ii-1))) + xTruth(:,ii-1);
-
-    end
-    % Compute the state error
-    xError(:,ii) = xTruth(:,ii) - xGuidance(:,ii);
-    % Control
-    switch controller
+    % Initialize truth
+    xTruth = zeros(6,n);
+    xTruth(:,1) = x0 + initStateError;
+    
+    % Initialize Error
+    xError = zeros(6,n);
+    xError(:,1) = xTruth(:,1) - xGuidance(:,1);
+    
+    % Initialize Control
+    u = zeros(3,n);
+    
+    % Initialize Perturbations
+    switch disturbance
         case 'none'
-            % Do nothing; leave u alone
-        case 'pd'
-            u(:,ii) = -Kp*xError(1:3,ii) - Kd*xError(4:6,ii);
-        case 'lqr'
-            u(:,ii) = -K*xError(:,ii);
-        case 'smc'
-            u(:,ii) = relativeMotionSMC(xTruth(:,ii),xGuidance(:,ii),oec,...
-                smc.K,smc.d,smc.k,smc.a,smc.b0,smc.e);
+            aPert = zeros(3,n);
+        case 'randomWalk'
+            steps = disturbanceAccelStd*randn(3, n);
+            aPert = [zeros(1, 3); cumsum(steps', 1)]';
+        case 'random'
+            aPert = disturbanceAccelStd*randn(3, n);
+        case 'fixedRic'
+            aPert = repmat(disturbanceAccelMag*disturbanceRicAxis,[1,n]);
+        case 'fixedEci'
+            angEciToRic = t*nc;
+            aPert = disturbanceAccelMag*[cos(angEciToRic);sin(angEciToRic);zeros(1,n)];
     end
-    % Compute the costs
-    fuelUsed(ii) = fuelUsed(ii-1) + norm(u(:,ii));
-    lqrCost(ii) = lqrCost(ii-1) + xTruth(:,ii)'*Q*xTruth(:,ii) + u(:,ii)'*R*u(:,ii);
+    
+    % Save linear state function for speed
+    [A,B,C,D] = linearStateSpace(nc);
+    sys = ss(A,B,C,D);
+    sysd = c2d(sys, dt, 'zoh');
+    [Ad, Bd, Cd, Dd] = ssdata(sysd);
+    
+    % Compute LQR gain
+    [K,P,poles] = lqr(A,B,Q,R);
+    
+    % Pre-allocate accumulators
+    fuelUsed = zeros(1,n);
+    lqrCost = zeros(1,n);
+    lqrCost(1) = xTruth(:,1)'*Q*xTruth(:,1);
+    
+    % Simulate dynamics
+    for ii = 2:n
+        % Propagate chief state to the next epoch
+        oec(6) = propagateTrueAnomaly(oec(1),oec(2),nc,oec(6),dt);
+        % Propagate relative state to the next epoch
+        switch dynamics
+            case 'linear'
+                xTruth(:,ii) = Ad*xTruth(:,ii-1) + Bd*u(:,ii-1);
+            case 'nonlinear'
+                % Integrate nonlinear dynamics function and add random walk
+                xTruth(:,ii) = dt*(nonlinearDynamics(mu_Earth,xTruth(:,ii-1),oec,...
+                    u(:,ii-1) + aPert(:,ii-1))) + xTruth(:,ii-1);
+    
+        end
+        % Compute the state error
+        xError(:,ii) = xTruth(:,ii) - xGuidance(:,ii);
+        % Control
+        switch controller{kk}
+            case 'none'
+                % Do nothing; leave u alone
+            case 'pd'
+                u(:,ii) = -Kp*xError(1:3,ii) - Kd*xError(4:6,ii);
+            case 'lqr'
+                u(:,ii) = -K*xError(:,ii);
+            case 'smc'
+                u(:,ii) = relativeMotionSMC(xTruth(:,ii),xGuidance(:,ii),oec,...
+                    smc.K,smc.d,smc.k,smc.a,smc.b0,smc.e);
+        end
+        % Compute the costs
+        fuelUsed(ii) = fuelUsed(ii-1) + norm(u(:,ii));
+        lqrCost(ii) = lqrCost(ii-1) + xTruth(:,ii)'*Q*xTruth(:,ii) + u(:,ii)'*R*u(:,ii);
+    end
+
+    sim(kk).xTruth = xTruth;
+    sim(kk).xError = xError;
+    sim(kk).u = u;
+    sim(kk).fuelUsed = fuelUsed;
+    sim(kk).lqrCost = lqrCost;
 end
 
 %% Plots
+
+% Constant
+sec2hr = 1/3600;
 
 % Axes Labels
 axLabels = {'R','I','C'};
@@ -182,13 +194,14 @@ figure;
 for ii = 1:3
     subplot(3,1,ii);
     hold on;
-    plot(t,xGuidance(ii,:),'LineWidth',2);
-    plot(t,xTruth(ii,:),'LineWidth',2);
+    plot(t*sec2hr,xGuidance(ii,:),'LineWidth',2);
+    plot(t*sec2hr,sim(1).xTruth(ii,:),'LineWidth',2);
+    plot(t*sec2hr,sim(2).xTruth(ii,:),'LineWidth',2,'LineStyle','--');
     grid on;
     ylabel([axLabels{ii},' [km]']);
 end
-xlabel('Time')
-legend('Guidance','Truth')
+xlabel('Time [hr]')
+legend('Guidance','Truth w/ LQR','Truth w/ SMC')
 sgtitle('Guidance vs Truth Trajectory')
 
 % Error
@@ -196,11 +209,13 @@ figure;
 for ii = 1:3
     subplot(3,1,ii);
     hold on;
-    plot(t,xError(ii,:),'LineWidth',2);
+    plot(t*sec2hr,sim(1).xError(ii,:),'LineWidth',2);
+    plot(t*sec2hr,sim(2).xError(ii,:),'LineWidth',2,'LineStyle','--');
     grid on;
     ylabel([axLabels{ii},' [km]']);
 end
-xlabel('Time')
+xlabel('Time [hr]')
+legend('LQR','SMC')
 sgtitle('Guidance Error')
 
 % Control Effort
@@ -208,25 +223,63 @@ figure;
 for ii = 1:3
     subplot(3,1,ii);
     hold on;
-    plot(t,u(ii,:)*1000,'LineWidth',2);
+    plot(t(2:end)*sec2hr,sim(1).u(ii,2:end)*1000,'LineWidth',2);
+    plot(t(2:end)*sec2hr,sim(2).u(ii,2:end)*1000,'LineWidth',2,'LineStyle','--');
     grid on;
     ylabel([axLabels{ii},' [m/s^2]']);
 end
-xlabel('Time')
+xlabel('Time [hr]')
+legend('LQR','SMC')
 sgtitle('Control Effort')
 
 % Fuel used
-figure;
-plot(t,fuelUsed*1000,'LineWidth',2);
+figure; hold on;
+plot(t*sec2hr,sim(1).fuelUsed*1000,'LineWidth',2);
+plot(t*sec2hr,sim(2).fuelUsed*1000,'LineWidth',2,'LineStyle','--');
 grid on;
 ylabel('[m/s]')
-xlabel('Time')
+xlabel('Time [hr]')
+legend('LQR','SMC')
 title('Fuel Used')
 
 % LQR Cost
-figure;
-plot(t,lqrCost,'LineWidth',2);
+figure; hold on;
+plot(t*sec2hr,sim(1).lqrCost,'LineWidth',2);
+plot(t*sec2hr,sim(2).lqrCost,'LineWidth',2,'LineStyle','--');
 grid on;
 ylabel('')
-xlabel('Time')
+xlabel('Time [hr]')
+legend('LQR','SMC')
 title('LQR Cost')
+
+%% Zoom in plots
+
+% Error
+figure;
+for ii = 1:3
+    subplot(3,1,ii);
+    hold on;
+    plot(t*sec2hr,sim(1).xError(ii,:),'LineWidth',2);
+    plot(t*sec2hr,sim(2).xError(ii,:),'LineWidth',2,'LineStyle','--');
+    grid on;
+    ylabel([axLabels{ii},' [km]']);
+    ylim([-0.12,0.12])
+end
+xlabel('Time [hr]')
+legend('LQR','SMC')
+sgtitle('Guidance Error')
+
+% Control Effort
+figure;
+for ii = 1:3
+    subplot(3,1,ii);
+    hold on;
+    plot(t(2:end)*sec2hr,sim(1).u(ii,2:end)*1000,'LineWidth',2);
+    plot(t(2:end)*sec2hr,sim(2).u(ii,2:end)*1000,'LineWidth',2,'LineStyle','--');
+    grid on;
+    ylabel([axLabels{ii},' [m/s^2]']);
+    ylim([-1.5e-4,1.5e-4])
+end
+xlabel('Time [hr]')
+legend('LQR','SMC')
+sgtitle('Control Effort')
